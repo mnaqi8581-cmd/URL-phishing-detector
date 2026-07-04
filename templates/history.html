@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>History</title>
+
+    <style>
+        table {
+            width: 70%;
+            margin: 40px auto;  /* centers the table */
+            border-collapse: collapse;
+        }
+
+        th, td {
+            border: 1px solid black;
+            padding: 10px;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2 style="text-align:center;">Saved URLs</h2>
+
+<table>
+    <tr>
+        <th>ID</th>
+        <th>URL</th>
+        <th>Result</th>
+    </tr>
+
+    {% for item in data %}
+    <tr>
+        <td>{{ loop.index }}</td>
+        <td>{{ item.url }}</td>
+        <td>{{ item.result }}</td>
+    </tr>
+    {% endfor %}
+
+</table>
+
+</body>
+</html>

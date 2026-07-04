@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Phishing URL Detector</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+
+            background:
+                linear-gradient(rgba(64,0,0,0.85), rgba(64,0,0,0.85)),
+                url("https://images.unsplash.com/photo-1550751827-4bd374c3f58b");
+
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+        }
+
+        .container {
+            width: 380px;
+            margin: auto;
+            position: relative;
+            top: 50%;
+            transform: translateY(-50%);
+
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(8px);
+
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            color: white;
+        }
+
+        input {
+            width: 85%;
+            padding: 12px;
+            border-radius: 8px;
+            border: none;
+            margin-bottom: 15px;
+        }
+
+        button {
+            padding: 10px 20px;
+            border: none;
+            background: #ff4d4d;
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .result {
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        .safe {
+            color: #00ff99;
+        }
+
+        .phishing {
+            color: #ff3333;
+        }
+
+        ul {
+            text-align: left;
+            padding-left: 20px;
+        }
+
+        a {
+            color: white;
+            display: block;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>🔐 Phishing URL Detector</h2>
+
+    <form method="POST">
+        <input type="text" name="url" placeholder="Enter URL..." required>
+        <br>
+        <button type="submit">Check</button>
+    </form>
+
+    <!-- RESULT -->
+    {% if result %}
+        <div class="result {{ result_class }}">
+            {{ result }}
+        </div>
+
+        <!-- SCORE -->
+        <p>Risk Score: {{ score }}%</p>
+
+        <!-- REASONS -->
+        {% if reasons %}
+            <h4>🔎 Analysis:</h4>
+            <ul>
+                {% for reason in reasons %}
+                    <li>{{ reason }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+
+    {% endif %}
+
+    <a href="/history">View History</a>
+</div>
+
+</body>
+</html>
