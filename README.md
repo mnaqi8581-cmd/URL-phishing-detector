@@ -1,4 +1,4 @@
-URL Phishing Detector
+URL Phishing Detector.
 
 Overview -
 The URL Phishing Detector is a web application built using Python and Flask that helps users identify potentially malicious or phishing URLs. The application analyzes the submitted URL using rule-based detection techniques and classifies it as Safe or Phishing. Every scan is stored in a SQLite database, allowing users to review previous results.
